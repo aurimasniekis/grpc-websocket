@@ -27,6 +27,15 @@ build:freebsd   --host_cxxopt='-std=c++17'
 # Don't trigger --config=<host platform> when cross-compiling.
 build:android --noenable_platform_specific_config
 build:ios --noenable_platform_specific_config
+build:wasm --noenable_platform_specific_config
+build:wasm --host_cxxopt='-std=c++17'
+build:wasm --extra_toolchains=//third_party/emscripten:cc-toolchain-wasm-local
+# The emscripten cache must be writable from within the Bazel sandbox so that
+# emcc can generate system libraries on first use.  The wrapper scripts
+# (third_party/emscripten/emcc.sh et al.) auto-detect the installation's own
+# cache directory; this path covers the default Homebrew location on macOS.
+# Adjust if your emscripten is installed elsewhere.
+build:wasm --sandbox_writable_path=/opt/homebrew/Cellar/emscripten
 
 build --client_env=CC=clang
 build --copt=-DGRPC_BAZEL_BUILD

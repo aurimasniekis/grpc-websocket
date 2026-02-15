@@ -226,6 +226,17 @@
 #define GRPC_POSIX_NO_SPECIAL_WAKEUP_FD 1
 #define GRPC_POSIX_SOCKETUTILS 1
 #define GRPC_POSIX_SYSCONF 1
+#elif defined(GPR_EMSCRIPTEN)
+// Emscripten/WebAssembly: no real TCP/UDP sockets in browser environment.
+// WebSocket transport uses EmscriptenWsEndpoint instead of POSIX sockets.
+// Define GRPC_POSIX_SOCKET to satisfy the socket-type check below.
+// Emscripten provides POSIX emulation (fcntl, pipe, etc.) so these compile,
+// but actual socket operations are unused — the transport bypasses iomgr.
+#define GRPC_POSIX_SOCKET 1
+#define GRPC_POSIX_SOCKETADDR 1
+#define GRPC_POSIX_WAKEUP_FD 1
+#define GRPC_POSIX_NO_SPECIAL_WAKEUP_FD 1
+#define GRPC_POSIX_SOCKETUTILS 1
 #elif !defined(GPR_NO_AUTODETECT_PLATFORM)
 #error "Platform not recognized"
 #endif

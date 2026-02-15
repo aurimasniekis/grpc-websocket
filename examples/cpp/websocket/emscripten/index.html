@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>gRPC WebSocket Greeter (Emscripten)</title>
+  <style>
+    body { font-family: monospace; margin: 2em; background: #1a1a2e; color: #e0e0e0; }
+    h1 { color: #00d4ff; }
+    #output { white-space: pre-wrap; background: #0f0f23; padding: 1em; border-radius: 4px;
+              border: 1px solid #333; min-height: 200px; max-height: 600px; overflow-y: auto; }
+    .info { color: #888; }
+    .ok { color: #0f0; }
+    .err { color: #f44; }
+  </style>
+</head>
+<body>
+  <h1>gRPC WebSocket Greeter Client (WASM)</h1>
+  <p class="info">
+    Make sure the native WebSocket gRPC server is running:<br>
+    <code>bazel run //examples/cpp/websocket:greeter_server</code>
+  </p>
+  <p class="info">
+    <b>Unary</b> |
+    <a href="streaming.html">Streaming</a> |
+    <a href="bidi.html">Bidi</a>
+  </p>
+  <div id="output">Loading WASM...\n</div>
+
+  <script>
+    var outputEl = document.getElementById('output');
+    var Module = {
+      // Redirect stdout/stderr to the page.
+      print: function(text) {
+        outputEl.innerHTML += '<span class="ok">' + text + '</span>\n';
+        outputEl.scrollTop = outputEl.scrollHeight;
+      },
+      printErr: function(text) {
+        outputEl.innerHTML += '<span class="err">' + text + '</span>\n';
+        outputEl.scrollTop = outputEl.scrollHeight;
+      },
+      onRuntimeInitialized: function() {
+        outputEl.innerHTML += '<span class="info">WASM runtime initialized.</span>\n';
+      }
+    };
+  </script>
+  <!-- Emscripten-generated JS loader (produced by wasm_cc_binary) -->
+  <script src="greeter_client.js"></script>
+</body>
+</html>

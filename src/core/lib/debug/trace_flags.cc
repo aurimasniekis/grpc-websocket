@@ -38,6 +38,9 @@ DebugOnlyTraceFlag lb_policy_refcount_trace(false, "lb_policy_refcount");
 DebugOnlyTraceFlag party_state_trace(false, "party_state");
 DebugOnlyTraceFlag pending_tags_trace(false, "pending_tags");
 DebugOnlyTraceFlag http2_ph2_transport_trace(false, "http2_ph2_transport");
+DebugOnlyTraceFlag websocket_transport_trace(false, "websocket_transport");
+DebugOnlyTraceFlag websocket_server_refcount_trace(false,
+                                                   "websocket_server_refcount");
 DebugOnlyTraceFlag polling_trace(false, "polling");
 DebugOnlyTraceFlag polling_api_trace(false, "polling_api");
 DebugOnlyTraceFlag promise_primitives_trace(false, "promise_primitives");
@@ -227,6 +230,8 @@ const absl::flat_hash_map<std::string, TraceFlag*>& GetAllTraceFlags() {
           {"party_state", &party_state_trace},
           {"pending_tags", &pending_tags_trace},
           {"http2_ph2_transport", &http2_ph2_transport_trace},
+          {"websocket_transport", &websocket_transport_trace},
+          {"websocket_server_refcount", &websocket_server_refcount_trace},
           {"polling", &polling_trace},
           {"polling_api", &polling_api_trace},
           {"promise_primitives", &promise_primitives_trace},

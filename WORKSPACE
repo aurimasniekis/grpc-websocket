@@ -115,3 +115,55 @@ bind(
     name = "madler_zlib",
     actual = "@zlib//:zlib",
 )
+
+# Emscripten SDK for WebAssembly builds (client-only, browser WebSocket transport)
+# patch_cmds fixes select() evaluated in target config instead of exec config
+# (https://github.com/emscripten-core/emsdk/issues/984)
+http_archive(
+    name = "emsdk",
+    patch_cmds = [
+        """python3 << 'PYEOF'
+import platform, re
+
+# Detect host platform for emsdk binary package name.
+machine = platform.machine().lower()
+system = platform.system().lower()
+if system == "darwin":
+    pkg = "emscripten_bin_mac_arm64" if machine in ("arm64", "aarch64") else "emscripten_bin_mac"
+elif system == "linux":
+    pkg = "emscripten_bin_linux_arm64" if machine in ("arm64", "aarch64") else "emscripten_bin_linux"
+else:
+    pkg = "emscripten_bin_win"
+
+with open("BUILD", "r") as f:
+    content = f.read()
+
+for name in ["compiler_files", "linker_files", "ar_files"]:
+    pattern = "alias\\\\(\\\\s*name = \\"" + name + "\\",\\\\s*actual = select\\\\(\\\\{[^}]+\\\\}\\\\),\\\\s*\\\\)"
+    replacement = "alias(\\n    name = \\"" + name + "\\",\\n    actual = \\"@" + pkg + "//:" + name + "\\",\\n)"
+    content = re.sub(pattern, replacement, content, flags=re.DOTALL)
+
+with open("BUILD", "w") as f:
+    f.write(content)
+PYEOF
+""",
+    ],
+    strip_prefix = "emsdk-4.0.6/bazel",
+    url = "https://github.com/emscripten-core/emsdk/archive/refs/tags/4.0.6.tar.gz",
+)
+
+load("@emsdk//:deps.bzl", emsdk_deps = "deps")
+
+emsdk_deps()
+
+load("@emsdk//:emscripten_deps.bzl", emsdk_emscripten_deps = "emscripten_deps")
+
+emsdk_emscripten_deps(emscripten_version = "4.0.6")
+
+load("@emsdk//:toolchains.bzl", "register_emscripten_toolchains")
+
+register_emscripten_toolchains()
+
+# Local emscripten toolchain (uses Homebrew-installed emcc, LLVM 23).
+# Registered after emsdk but with extra_toolchains in .bazelrc for priority.
+register_toolchains("//third_party/emscripten:cc-toolchain-wasm-local")

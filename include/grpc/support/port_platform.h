@@ -270,6 +270,18 @@
 #define GRPC_HAVE_UNIX_SOCKET 1
 #define GRPC_ARES 0
 #define GPR_NO_AUTODETECT_PLATFORM 1
+#elif defined(__EMSCRIPTEN__)
+#define GPR_EMSCRIPTEN 1
+#define GPR_PLATFORM_STRING "emscripten"
+#define GPR_ARCH_32 1
+#define GPR_CPU_POSIX 1
+#define GPR_GCC_SYNC 1
+#define GPR_POSIX_SYNC 1
+#define GPR_POSIX_TIME 1
+#define GPR_POSIX_ENV 1
+#define GPR_POSIX_STAT 1
+#define GRPC_ARES 0
+#define GPR_NO_AUTODETECT_PLATFORM 1
 #elif defined(__APPLE__)
 #include <Availability.h>
 #include <TargetConditionals.h>

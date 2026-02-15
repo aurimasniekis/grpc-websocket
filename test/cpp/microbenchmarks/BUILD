@@ -461,6 +461,53 @@ grpc_cc_benchmark(
 )
 
 grpc_cc_benchmark(
+    name = "bm_fullstack_unary_ping_pong_websocket",
+    srcs = [
+        "bm_fullstack_unary_ping_pong_websocket.cc",
+    ],
+    deps = [
+        ":fullstack_unary_ping_pong_h",
+        "//:grpc++",
+        "//:grpc++_base",
+        "//:grpc_transport_websocket",
+        "//test/core/test_util:grpc_test_util",
+        "//test/cpp/util:test_config",
+    ],
+)
+
+grpc_cc_benchmark(
+    name = "bm_fullstack_streaming_ping_pong_websocket",
+    size = "large",
+    srcs = [
+        "bm_fullstack_streaming_ping_pong_websocket.cc",
+    ],
+    deps = [
+        ":fullstack_streaming_ping_pong_h",
+        "//:grpc++",
+        "//:grpc++_base",
+        "//:grpc_transport_websocket",
+        "//test/core/test_util:build",
+        "//test/core/test_util:grpc_test_util",
+        "//test/cpp/util:test_config",
+    ],
+)
+
+grpc_cc_benchmark(
+    name = "bm_fullstack_streaming_pump_websocket",
+    srcs = [
+        "bm_fullstack_streaming_pump_websocket.cc",
+    ],
+    deps = [
+        ":fullstack_streaming_pump_h",
+        "//:grpc++",
+        "//:grpc++_base",
+        "//:grpc_transport_websocket",
+        "//test/core/test_util:grpc_test_util",
+        "//test/cpp/util:test_config",
+    ],
+)
+
+grpc_cc_benchmark(
     name = "bm_chttp2_hpack",
     srcs = ["bm_chttp2_hpack.cc"],
     external_deps = [
